@@ -1,0 +1,431 @@
+@import "tailwindcss";
+
+:root {
+  /* Windows XP Luna Blue (Light) — all text/surface pairs verified >= 4.5:1 WCAG AA */
+  --bg: #ece9d8;
+  --surface: #ffffff;
+  --surface-subtle: #f5f3ea;
+  --surface-hover: #e2dec8;
+  --fg: #000000;
+  --fg-muted: #4a4a4a;
+  --primary: #0a46a8;
+  --primary-hover: #08388a;
+  --primary-fg: #ffffff;
+  --accent: #d6dff7;
+  --accent-fg: #0a246a;
+  --border: #aca899;
+  --border-strong: #7f9db9;
+  --danger: #a80000;
+  --danger-bg: #fff0f0;
+  --warning: #7a4f01;
+  --warning-bg: #fffbe6;
+  --success: #16651a;
+  --success-bg: #eefbef;
+  --focus-ring: #003c74;
+
+  /* Authentic Windows XP Luna chrome gradients & highlights */
+  --xp-pane-bg: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  --xp-pane-border: #3d63b8;
+  --xp-group-header-bg: linear-gradient(90deg, #ffffff 0%, #c6d3f7 100%);
+  --xp-group-header-fg: #215dc6;
+  --xp-group-header-primary-bg: linear-gradient(
+    90deg,
+    #255bc5 0%,
+    #0d3c9e 100%
+  );
+  --xp-group-header-primary-fg: #ffffff;
+  --xp-group-body-bg: #d6dff7;
+  --xp-group-border: #ffffff;
+  --xp-titlebar-bg: linear-gradient(
+    180deg,
+    #2f8bff 0%,
+    #0058ee 14%,
+    #0053e1 48%,
+    #0044c2 88%,
+    #0037a3 100%
+  );
+  --xp-titlebar-border: #00359b;
+  --xp-btn-bg: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6f5f0 45%,
+    #ebe7de 55%,
+    #d6d0c4 100%
+  );
+  --xp-btn-bg-active: linear-gradient(
+    180deg,
+    #d8d4c8 0%,
+    #e6e2d5 45%,
+    #f2efe5 100%
+  );
+  --xp-btn-border: #003c74;
+  --xp-btn-hover-glow: #fdd889;
+  --xp-btn-primary-bg: linear-gradient(
+    180deg,
+    #3682ec 0%,
+    #1c62d4 48%,
+    #124fb9 52%,
+    #0a46a8 100%
+  );
+  --xp-btn-primary-hover: linear-gradient(
+    180deg,
+    #4c93f5 0%,
+    #246ce0 48%,
+    #1656c4 52%,
+    #0d4bb5 100%
+  );
+  --xp-select-cap-bg: linear-gradient(180deg, #f0f6ff 0%, #b8d0f7 100%);
+  --xp-select-cap-fg: #1c3f7a;
+  --xp-tab-bg: linear-gradient(180deg, #ffffff 0%, #f0eee6 100%);
+  --xp-tab-hover-accent: #e68b2c;
+  --xp-scrollbar-track: #ece9d8;
+  --xp-scrollbar-thumb: #c2d5f7;
+  --xp-scrollbar-thumb-border: #7f9db9;
+}
+
+:root[data-theme="dark"] {
+  /* Windows XP Royale Noir (Dark) — all text/surface pairs verified >= 4.5:1 WCAG AA */
+  --bg: #1b1e24;
+  --surface: #242832;
+  --surface-subtle: #2e3340;
+  --surface-hover: #3a4152;
+  --fg: #f3f5f8;
+  --fg-muted: #b4bccb;
+  --primary: #1f54ba;
+  --primary-hover: #2a66d4;
+  --primary-fg: #ffffff;
+  --accent: #253657;
+  --accent-fg: #e6eeff;
+  --border: #444c5e;
+  --border-strong: #627391;
+  --danger: #fca5a5;
+  --danger-bg: #450a0a;
+  --warning: #fde047;
+  --warning-bg: #422006;
+  --success: #86efac;
+  --success-bg: #052e16;
+  --focus-ring: #93c5fd;
+
+  /* Authentic Windows XP Royale Noir dark chrome */
+  --xp-pane-bg: linear-gradient(180deg, #27344e 0%, #192132 100%);
+  --xp-pane-border: #3a4a6b;
+  --xp-group-header-bg: linear-gradient(90deg, #33425e 0%, #243047 100%);
+  --xp-group-header-fg: #e6eeff;
+  --xp-group-header-primary-bg: linear-gradient(
+    90deg,
+    #2855a8 0%,
+    #18366e 100%
+  );
+  --xp-group-header-primary-fg: #ffffff;
+  --xp-group-body-bg: #202634;
+  --xp-group-border: #3e4e6e;
+  --xp-titlebar-bg: linear-gradient(
+    180deg,
+    #4c566a 0%,
+    #2c3340 42%,
+    #1d222c 52%,
+    #181c24 100%
+  );
+  --xp-titlebar-border: #4b5a78;
+  --xp-btn-bg: linear-gradient(
+    180deg,
+    #3d4454 0%,
+    #2e3442 48%,
+    #252a36 52%,
+    #1f232e 100%
+  );
+  --xp-btn-bg-active: linear-gradient(180deg, #1d212b 0%, #2a303d 100%);
+  --xp-btn-border: #627391;
+  --xp-btn-hover-glow: #e0a64b;
+  --xp-btn-primary-bg: linear-gradient(
+    180deg,
+    #3672e0 0%,
+    #235bc4 48%,
+    #1b4ca8 52%,
+    #174294 100%
+  );
+  --xp-btn-primary-hover: linear-gradient(
+    180deg,
+    #4984ef 0%,
+    #2d68d6 48%,
+    #2257ba 52%,
+    #1c4ca3 100%
+  );
+  --xp-select-cap-bg: linear-gradient(180deg, #3a4a69 0%, #253147 100%);
+  --xp-select-cap-fg: #e6eeff;
+  --xp-tab-bg: linear-gradient(180deg, #323846 0%, #252a35 100%);
+  --xp-tab-hover-accent: #e68b2c;
+  --xp-scrollbar-track: #1b1e24;
+  --xp-scrollbar-thumb: #3b4459;
+  --xp-scrollbar-thumb-border: #556380;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family:
+      "Tahoma", "Segoe UI", "Inter Variable", "Trebuchet MS", system-ui,
+      sans-serif;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Trebuchet MS", "Tahoma", "Segoe UI", system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--xp-scrollbar-track);
+    border-left: 1px solid var(--border);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--xp-scrollbar-thumb);
+    border: 1px solid var(--xp-scrollbar-thumb-border);
+    border-radius: 2px;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Authentic Windows XP Chrome Utilities */
+.xp-task-pane {
+  background: var(--xp-pane-bg);
+  border-right: 1px solid var(--xp-pane-border);
+}
+
+.xp-task-group {
+  border: 1px solid var(--xp-group-border);
+  border-radius: 5px 5px 3px 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.xp-task-group-header {
+  background: var(--xp-group-header-bg);
+  color: var(--xp-group-header-fg);
+  font-family: "Tahoma", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.xp-task-group-header-primary {
+  background: var(--xp-group-header-primary-bg);
+  color: var(--xp-group-header-primary-fg);
+  font-family: "Tahoma", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.xp-task-group-body {
+  background: var(--xp-group-body-bg);
+}
+
+.xp-titlebar {
+  background: var(--xp-titlebar-bg);
+  border-bottom: 1px solid var(--xp-titlebar-border);
+  color: #ffffff;
+  font-family: "Trebuchet MS", "Tahoma", sans-serif;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.xp-close-btn {
+  background: linear-gradient(
+    180deg,
+    #f69a86 0%,
+    #e04b2d 45%,
+    #bd2712 88%,
+    #9b1c0b 100%
+  );
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.xp-close-btn:hover {
+  filter: brightness(1.08);
+}
+
+.xp-close-btn:active {
+  filter: brightness(0.92);
+}
+
+.xp-window {
+  border: 2px solid var(--xp-titlebar-border);
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.xp-panel {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.xp-btn {
+  border-radius: 3px;
+  border: 1px solid var(--xp-btn-border);
+  background: var(--xp-btn-bg);
+  color: var(--fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.xp-btn:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 2px var(--xp-btn-hover-glow),
+    0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.xp-btn:active:not(:disabled) {
+  background: var(--xp-btn-bg-active);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.xp-btn-primary {
+  border-radius: 3px;
+  border: 1px solid var(--xp-btn-border);
+  background: var(--xp-btn-primary-bg);
+  color: var(--primary-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+.xp-btn-primary:hover:not(:disabled) {
+  background: var(--xp-btn-primary-hover);
+  box-shadow:
+    inset 0 0 0 2px var(--xp-btn-hover-glow),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.xp-btn-primary:active:not(:disabled) {
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.xp-btn-danger {
+  border-radius: 3px;
+  border: 1px solid var(--danger);
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.xp-btn-danger:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--xp-btn-hover-glow);
+}
+
+.xp-field {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--fg);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.xp-select-cap {
+  background: var(--xp-select-cap-bg);
+  color: var(--xp-select-cap-fg);
+  border-left: 1px solid var(--border-strong);
+}
+
+.xp-tab {
+  border-radius: 4px 4px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--xp-tab-bg);
+  color: var(--fg-muted);
+}
+
+.xp-tab:hover {
+  border-top: 2px solid var(--xp-tab-hover-accent);
+  color: var(--fg);
+}
+
+.xp-tab-active {
+  border-radius: 4px 4px 0 0;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--xp-tab-hover-accent);
+  border-bottom: 1px solid var(--surface);
+  background: var(--surface);
+  color: var(--fg);
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+.xp-progress-track {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 2px;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.xp-progress-bar {
+  height: 12px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #28c840 0px,
+    #28c840 9px,
+    transparent 9px,
+    transparent 11px
+  );
+  box-shadow: inset 0 4px 4px rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

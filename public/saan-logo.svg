@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Saan logo">
+  <defs>
+    <linearGradient id="saan-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B7BF0" />
+      <stop offset="100%" stop-color="#0A46A8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#saan-bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+  <circle cx="28.5" cy="28.5" r="13.5" fill="none" stroke="#FFFFFF" stroke-width="4.75" />
+  <circle cx="28.5" cy="28.5" r="4.25" fill="#FFFFFF" />
+  <line x1="38.5" y1="38.5" x2="48.5" y2="48.5" stroke="#FFFFFF" stroke-width="5.25" stroke-linecap="round" />
+</svg>

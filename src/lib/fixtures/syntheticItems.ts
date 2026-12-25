@@ -1,0 +1,143 @@
+import type { CategoryDefinition, LibraryItem } from "@/lib/types/domain";
+
+export const BUILTIN_CATEGORIES: CategoryDefinition[] = [
+  { id: "receipts", label: "Receipts & Warranty" },
+  { id: "documents", label: "Documents" },
+  { id: "study", label: "Study & Reference" },
+  { id: "housing", label: "Housing & Listings" },
+  { id: "notes", label: "Notes" },
+  { id: "links", label: "Saved Links" },
+  { id: "uncategorized", label: "Uncategorized" },
+];
+
+/**
+ * Synthetic, non-personal fixtures used exclusively for Phase 02 UI preview and tests.
+ * No real user data, no filesystem access, no OCR execution.
+ */
+export const SYNTHETIC_ITEMS: LibraryItem[] = [
+  {
+    id: "syn-001",
+    displayTitle: "Laptop warranty receipt — Northstar Electronics",
+    originalName: "IMG_2026_1104_receipt.png",
+    kind: "image",
+    mimeType: "image/png",
+    sizeBytes: 428_900,
+    importedAt: "2026-12-20T09:15:00Z",
+    categoryId: "receipts",
+    categoryOverridden: false,
+    status: "ready",
+    extractedText:
+      "Northstar Electronics Official Receipt #NS-40821. Item: WorkBook 14 Laptop. Total: PHP 42,500.00. Standard 2-year laptop warranty valid through Nov 2028.",
+    tags: ["receipt", "warranty", "laptop"],
+    sourceLabel: "Synthetic receipt fixture",
+    isMockData: true,
+  },
+  {
+    id: "syn-002",
+    displayTitle: "Networking subnet study notes",
+    originalName: "cs204-networking-subnet-notes.md",
+    kind: "text",
+    mimeType: "text/markdown",
+    sizeBytes: 14_200,
+    importedAt: "2026-12-18T14:30:00Z",
+    categoryId: "study",
+    categoryOverridden: false,
+    status: "ready",
+    extractedText:
+      "IPv4 networking subnet quick sheet: /24 provides 254 usable host addresses, /26 splits into 4 subnets of 62 hosts each. Remember CIDR mask calculation steps.",
+    tags: ["networking", "subnet", "study"],
+    sourceLabel: "Synthetic study note fixture",
+    isMockData: true,
+  },
+  {
+    id: "syn-003",
+    displayTitle: "Resume 2026 — Alex Rivera (Sample)",
+    originalName: "Alex_Rivera_Resume_2026.pdf",
+    kind: "pdf",
+    mimeType: "application/pdf",
+    sizeBytes: 192_400,
+    importedAt: "2026-12-15T11:05:00Z",
+    categoryId: "documents",
+    categoryOverridden: true,
+    status: "ready",
+    extractedText:
+      "Alex Rivera — Operations Analyst. Experience in inventory reporting, vendor onboarding, and spreadsheet automation. Contact: alex.sample@example.invalid.",
+    tags: ["resume", "career"],
+    sourceLabel: "Synthetic PDF fixture",
+    isMockData: true,
+  },
+  {
+    id: "syn-004",
+    displayTitle: "Apartment Mandaluyong listing screenshot",
+    originalName: "Screenshot_20261212_condo.jpg",
+    kind: "image",
+    mimeType: "image/jpeg",
+    sizeBytes: 615_000,
+    importedAt: "2026-12-12T17:45:00Z",
+    categoryId: "housing",
+    categoryOverridden: false,
+    status: "ready",
+    extractedText:
+      "Studio apartment Mandaluyong near Greenfield. Monthly rent 14,500, 1 month advance, 2 months deposit. Viewing Saturday 2 PM.",
+    tags: ["apartment", "mandaluyong", "rent"],
+    sourceLabel: "Synthetic screenshot fixture",
+    isMockData: true,
+  },
+  {
+    id: "syn-005",
+    displayTitle: "Lease checklist draft",
+    originalName: "Lease_Checklist_Draft.docx",
+    kind: "docx",
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    sizeBytes: 38_100,
+    importedAt: "2026-12-10T08:20:00Z",
+    categoryId: "housing",
+    categoryOverridden: false,
+    status: "partial",
+    statusNote:
+      "Text extracted; embedded table formatting simplified (simulated preview state).",
+    extractedText:
+      "Questions before signing apartment lease: water meter reading, internet provider options, security deposit refund timeline.",
+    tags: ["lease", "checklist"],
+    sourceLabel: "Synthetic DOCX fixture",
+    diagnosticCode: "MOCK_PARTIAL_TABLE_SKIP",
+    isMockData: true,
+  },
+  {
+    id: "syn-006",
+    displayTitle: "Encrypted_Bank_Statement_Sample.pdf",
+    originalName: "Encrypted_Bank_Statement_Sample.pdf",
+    kind: "pdf",
+    mimeType: "application/pdf",
+    sizeBytes: 245_000,
+    importedAt: "2026-12-09T19:10:00Z",
+    categoryId: "uncategorized",
+    categoryOverridden: false,
+    status: "failed",
+    statusNote:
+      "Password-protected PDF cannot be read automatically. Still searchable by filename.",
+    extractedText: "",
+    tags: [],
+    sourceLabel: "Synthetic protected PDF fixture",
+    diagnosticCode: "PDF_PASSWORD_PROTECTED",
+    isMockData: true,
+  },
+  {
+    id: "syn-007",
+    displayTitle: "Local library renewal guide link",
+    originalName: "Saved link",
+    kind: "url",
+    mimeType: "text/uri-list",
+    sizeBytes: 120,
+    importedAt: "2026-12-05T10:00:00Z",
+    categoryId: "links",
+    categoryOverridden: false,
+    status: "ready",
+    extractedText:
+      "https://example.invalid/city-library/renewal — Saved as text only; not fetched automatically.",
+    tags: ["link", "library"],
+    sourceLabel: "Pasted URL (text only)",
+    isMockData: true,
+  },
+];
