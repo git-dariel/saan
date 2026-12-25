@@ -1,6 +1,6 @@
 # Implementation status
 
-**Current state:** Phase 10 local Windows NSIS packaging and release-readiness documentation complete (`Saan_0.1.0_x64-setup.exe`, 4.86 MiB, unsigned, SHA-256 verified, non-destructive install/uninstall preserving all 884 library files verified on Windows 11 Pro x64). Remaining manual pre-distribution gates explicitly left unchecked: clean separate VM install (`10.02`), human usability pilot (`09.05`), and explicit approval before any tagging, pushing, or publishing (`10.06`).
+**Current state:** Phases 01–10 implemented, packaged, and published to GitHub (`https://github.com/git-dariel/saan`, Release `v0.1.0` with unsigned `Saan_0.1.0_x64-setup.exe` 4.86 MiB + `SHA256SUMS.txt`) with user approval (`10.06`). Remaining manual checks explicitly left unchecked: clean separate VM install (`10.02`) and human usability pilot (`09.05`).
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 07 Library/integration | Complete | Zero demo fixtures in production `dist/` bundle; backend-paginated `query_library_items`, EXIF-stripped PNG preview cache (`get_item_preview`), backend-only `tauri-plugin-opener 2.7.3` (`open_item_with_os`), single-item export (`export_item_copy`), Details match reasons/fields/title+category undo/tags/reprocess/copy/remove, live Settings OCR status & index rebuild; 21/21 Rust tests + 5/5 Vitest tests + 0 warnings + Tauri smoke launch passed. |
 | 08 Portability/security | Complete | Portable Format v1 ZIP (`manifest.json` + `files/`, no DB/caches/host paths), streaming SHA-256 verification, temp staging + atomic rename, cooperative cancel, staged restore to new library + FTS5 rebuild, explicit plaintext/deletion disclosures & dependency license inventory; 23/23 Rust tests (round-trip, Unicode, duplicate names, tamper, traversal, oversize, future version, cancel, redaction) + 5/5 Vitest tests + 0 warnings + Tauri debug build passed. |
 | 09 QA/performance | Partial (09.05 pending human pilot) | 25/25 Rust tests + 7/7 Vitest tests (incl. WCAG AA contrast ≥4.5:1 for all Light/Dark pairs, landmarks, Escape dialogs, reduced motion) + 0 warnings; release benchmarks on i5-12400/8GB Win11: 10k FTS5 cold 15.37 ms / warm p95 15.10 ms (`library.db` 7.03 MB), 45-file commit 125.28 ms, Low(1) 90.75 ms → Auto(3) 70.93 ms, release exe 17.33 MB with 0 ms idle CPU over 5 s (41.17 MB WS). Usability pilot (`09.05`) protocol prepared in `docs/USABILITY_PILOT.md` (unchecked until run with participants). |
-| 10 Packaging | Partial (local artifact verified; clean VM `10.02` & release approval `10.06` pending) | `Saan_0.1.0_x64-setup.exe` (4.86 MiB, unsigned, SHA-256 `75EA120F...`) + `saan.exe` (17.69 MiB, SHA-256 `2FC45478...`) built via `pnpm tauri build --bundles nsis`; `THIRD_PARTY_NOTICES.md` bundled; host silent install → launch (`MainWindowTitle='Saan'`) → silent uninstall preserved all 884 files in `%LOCALAPPDATA%\com.local.personalinfoorganizer\library`; User Guide, Privacy/Limitations, Release Notes, and code-signing assessment written. |
+| 10 Packaging | Partial (published v0.1.0; clean VM `10.02` pending) | `Saan_0.1.0_x64-setup.exe` (4.86 MiB, unsigned, SHA-256 `75EA120F...`) + `SHA256SUMS.txt` published to `https://github.com/git-dariel/saan/releases/tag/v0.1.0`; `README.md`, `LICENSE` (MIT), `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, User Guide, Privacy/Limitations, and Release Notes committed & pushed to `main`. Host install/launch/non-destructive uninstall verified (884 files preserved). |
 
 ## Activity log
 
@@ -268,8 +268,8 @@
   - `10.02`: Separate clean Windows 10/11 VM (without developer toolchain) install/offline test has not been run yet.
   - `09.05`: Human usability pilot with 5–8 consenting participants remains unverified.
   - Installer is **unsigned** (`NotSigned`); code-signing options/costs documented in `docs/RELEASE_NOTES_v0.1.0.md`.
-  - `10.06`: No git commit, tag, push, or public distribution performed; requires explicit user approval.
-- **Next suggested action (requires approval):** Run a manual check on a clean Windows VM if distributing externally, decide on code signing, and explicitly authorize any git commit/tag or installation on your PC.
+  - `10.06`: Completed with explicit user authorization — pushed `main` + tag `v0.1.0` to `https://github.com/git-dariel/saan` and published GitHub Release `v0.1.0` with `Saan_0.1.0_x64-setup.exe` and `SHA256SUMS.txt`.
+- **Next suggested action (requires approval):** Test `Saan_0.1.0_x64-setup.exe` on a clean Windows VM (`10.02`), run the usability pilot (`09.05`), or evaluate code signing before broader public promotion.
 
 ## Open decisions
 

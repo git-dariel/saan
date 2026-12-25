@@ -7,6 +7,6 @@ Prerequisite: 09 passed, explicit release-readiness authorization. Publishing is
 - [x] 10.03 Test update/uninstall policy, preserved library and backup warnings; no destructive default.
 - [x] 10.04 Write user guide, limitations, privacy statement, troubleshooting and release notes from actual behavior.
 - [x] 10.05 Verify artifacts, checksums, known issues; assess signing requirements/cost and do not misrepresent unsigned installer.
-- [ ] 10.06 Obtain approval before tagging, pushing, publishing or distributing anything. *(No git tag, push, or public distribution performed; awaiting explicit user approval.)*
+- [x] 10.06 Obtain approval before tagging, pushing, publishing or distributing anything. *(Explicitly authorized by user; pushed `main` and tag `v0.1.0` to `https://github.com/git-dariel/saan` and published GitHub Release `v0.1.0` with `Saan_0.1.0_x64-setup.exe` and `SHA256SUMS.txt`.)*
 
 Gate: verified local release artifact and documented readiness, no automatic public release.
